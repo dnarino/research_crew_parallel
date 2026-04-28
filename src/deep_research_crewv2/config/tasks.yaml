@@ -12,7 +12,7 @@ create_research_plan:
     success criteria
   ### START CODE HERE ###
   # Set the agent that will perform this task
-  agent: None
+  agent: research_planner
   ### END CODE HERE ###
 
 # Define the task to research main topics.
@@ -27,10 +27,10 @@ research_main_topics:
     3) Multiple source perspectives, 4) Source credibility notes
   ### START CODE HERE ###
   # Set the agent that will perform this task
-  agent: None
+  agent: topic_researcher
   # Set the context for this task
   context:
-  - None
+  - create_research_plan
   ### END CODE HERE ###
 
 # Define the task to research secondary topics.
@@ -45,10 +45,10 @@ research_secondary_topics:
     facts and background, 3) Multiple source perspectives, 4) Source credibility notes
   ### START CODE HERE ###
   # Set the agent that will perform this task
-  agent: None
+  agent: topic_researcher
   # Set the context for this task
   context:
-  - None
+  - create_research_plan
   ### END CODE HERE ###
 
 # Define the task to validate main topics.
@@ -65,10 +65,10 @@ validate_main_topics:
     is as comprehensive as possible for final report generation'
   ### START CODE HERE ###
   # Set the agent that will perform this task
-  agent: None
+  agent: fact_checker
   # Set the context for this task
   context:
-  - None
+  - research_main_topics
   ### END CODE HERE ###
 
 # Define the task to validate secondary topics.
@@ -85,10 +85,10 @@ validate_secondary_topics:
     is as comprehensive as possible for final report generation
   ### START CODE HERE ###
   # Set the agent that will perform this task
-  agent: None
+  agent: fact_checker
   # Set the context for this task
   context:
-  - None
+  - research_secondary_topics
   ### END CODE HERE ###
 
 # Define the task to write the final report.
@@ -108,9 +108,9 @@ write_final_report:
     Whenever possible, include the charts inside the report'
   ### START CODE HERE ###
   # Set the agent that will perform this task
-  agent: None
+  agent: report_writer
   # Set the context for this task
   context:
-  - None
-  - None
+  - research_main_topics
+  - research_secondary_topics
   ### END CODE HERE ###
