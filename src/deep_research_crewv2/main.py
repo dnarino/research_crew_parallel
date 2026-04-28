@@ -1,31 +1,28 @@
 #!/usr/bin/env python
 import sys
+from deep_research_crew.crew import ParallelDeepResearchCrew
 import warnings
-
-from datetime import datetime
-
-from deep_research_crewv2.crew import DeepResearchCrewv2
-
+    
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
+import os
+os.environ["CREWAI_TESTING"] = "true"
 
-# This main file is intended to be a way for you to run your
+# This main file is intended to be a way for your to run your
 # crew locally, so refrain from adding unnecessary logic into this file.
 # Replace with inputs you want to test with, it will automatically
 # interpolate any tasks and agents information
+
 
 def run():
     """
     Run the crew.
     """
-    inputs = {
-        'topic': 'AI LLMs',
-        'current_year': str(datetime.now().year)
+    ### START CODE HERE ###
+    inputs = { 
+        "user_query": None
     }
-
-    try:
-        DeepResearchCrewv2().crew().kickoff(inputs=inputs)
-    except Exception as e:
-        raise Exception(f"An error occurred while running the crew: {e}")
+    ### END CODE HERE ###
+    ParallelDeepResearchCrew().crew().kickoff(inputs=inputs)
 
 
 def train():
@@ -33,11 +30,10 @@ def train():
     Train the crew for a given number of iterations.
     """
     inputs = {
-        "topic": "AI LLMs",
-        'current_year': str(datetime.now().year)
+        'user_query': 'sample_value'
     }
     try:
-        DeepResearchCrewv2().crew().train(n_iterations=int(sys.argv[1]), filename=sys.argv[2], inputs=inputs)
+        ParallelDeepResearchCrew().crew().train(n_iterations=int(sys.argv[1]), filename=sys.argv[2], inputs=inputs)
 
     except Exception as e:
         raise Exception(f"An error occurred while training the crew: {e}")
@@ -47,7 +43,7 @@ def replay():
     Replay the crew execution from a specific task.
     """
     try:
-        DeepResearchCrewv2().crew().replay(task_id=sys.argv[1])
+        ParallelDeepResearchCrew().crew().replay(task_id=sys.argv[1])
 
     except Exception as e:
         raise Exception(f"An error occurred while replaying the crew: {e}")
@@ -57,38 +53,28 @@ def test():
     Test the crew execution and returns the results.
     """
     inputs = {
-        "topic": "AI LLMs",
-        "current_year": str(datetime.now().year)
+        'user_query': 'sample_value'
     }
-
     try:
-        DeepResearchCrewv2().crew().test(n_iterations=int(sys.argv[1]), eval_llm=sys.argv[2], inputs=inputs)
+        ParallelDeepResearchCrew().crew().test(n_iterations=int(sys.argv[1]), openai_model_name=sys.argv[2], inputs=inputs)
 
     except Exception as e:
         raise Exception(f"An error occurred while testing the crew: {e}")
 
-def run_with_trigger():
-    """
-    Run the crew with trigger payload.
-    """
-    import json
-
+if __name__ == "__main__":
     if len(sys.argv) < 2:
-        raise Exception("No trigger payload provided. Please provide JSON payload as argument.")
+        print("Usage: main.py <command> [<args>]")
+        sys.exit(1)
 
-    try:
-        trigger_payload = json.loads(sys.argv[1])
-    except json.JSONDecodeError:
-        raise Exception("Invalid JSON payload provided as argument")
-
-    inputs = {
-        "crewai_trigger_payload": trigger_payload,
-        "topic": "",
-        "current_year": ""
-    }
-
-    try:
-        result = DeepResearchCrewv2().crew().kickoff(inputs=inputs)
-        return result
-    except Exception as e:
-        raise Exception(f"An error occurred while running the crew with trigger: {e}")
+    command = sys.argv[1]
+    if command == "run":
+        run()
+    elif command == "train":
+        train()
+    elif command == "replay":
+        replay()
+    elif command == "test":
+        test()
+    else:
+        print(f"Unknown command: {command}")
+        sys.exit(1)
